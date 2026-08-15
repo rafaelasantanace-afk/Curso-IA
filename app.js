@@ -377,7 +377,7 @@ function renderCommands(levelFilter = 'todos') {
       
       <div class="command-steps-box">
         <strong>📋 Passo a Passo de Treino:</strong>
-        <p>${cmd.steps}</p>
+        <p style="white-space: pre-line; line-height: 1.5; margin-top: 0.3rem;">${cmd.steps}</p>
       </div>
 
       <div class="command-tip-box">
