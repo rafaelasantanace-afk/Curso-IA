@@ -1,115 +1,152 @@
-// App.js - Lógica Interativa do Website CãoSábio
+// App.js - Lógica Interativa do Website CãoSábio (Versão Corrigida & Expandida)
+
+// ESTADO GLOBAL DOS FILTROS E QUIZ (Definidos no topo para garantir acesso em todas as funções)
+const filterState = {
+  search: '',
+  size: 'todos',
+  energy: 'todos',
+  ease: 'todos'
+};
+
+const quizState = {
+  currentStep: 0,
+  answers: {}
+};
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Estado dos filtros do catálogo
-    const filterState = {
-        search: '',
-        size: 'todos',
-        energy: 'todos',
-        ease: 'todos'
-    };
-
-    // Estado do Quiz Interativo
-    const quizState = {
-        currentStep: 0,
-        answers: {}
-    };
-
-    // Inicializar componentes
-    initNavbar();
-    renderBreedsGrid();
-    setupFilterEvents();
-    renderTemperaments();
-    renderLifeStages();
-    renderTechniques();
-    renderCommands();
-    initQuiz();
-    renderFAQ();
-    setupModalEvents();
+  // Inicializar todos os componentes ao carregar o DOM
+  initNavbar();
+  renderTrainingTypes();
+  renderBreedsGrid();
+  setupFilterEvents();
+  renderTemperaments();
+  renderLifeStages();
+  renderCommands();
+  initQuiz();
+  renderFAQ();
+  setupModalEvents();
 });
 
 /* ==========================================
    1. NAVBAR & MENU MOBILE
    ========================================== */
 function initNavbar() {
-    const mobileToggle = document.getElementById('mobileToggle');
-    const navMenu = document.getElementById('navMenu');
-    const navLinks = document.querySelectorAll('.nav-link');
+  const mobileToggle = document.getElementById('mobileToggle');
+  const navMenu = document.getElementById('navMenu');
+  const navLinks = document.querySelectorAll('.nav-link');
 
-    if (mobileToggle && navMenu) {
-        mobileToggle.addEventListener('click', () => {
-            navMenu.classList.toggle('active');
-        });
-
-        navLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                navMenu.classList.remove('active');
-            });
-        });
-    }
-
-    // Active Link on Scroll
-    window.addEventListener('scroll', () => {
-        const sections = document.querySelectorAll('section');
-        const scrollPos = window.scrollY + 100;
-
-        sections.forEach(sec => {
-            const top = sec.offsetTop;
-            const height = sec.offsetHeight;
-            const id = sec.getAttribute('id');
-            if (scrollPos >= top && scrollPos < top + height) {
-                navLinks.forEach(link => {
-                    link.classList.remove('active');
-                    if (link.getAttribute('href') === `#${id}`) {
-                        link.classList.add('active');
-                    }
-                });
-            }
-        });
+  if (mobileToggle && navMenu) {
+    mobileToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
     });
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+      });
+    });
+  }
+
+  // Highlight do menu no scroll
+  window.addEventListener('scroll', () => {
+    const sections = document.querySelectorAll('section');
+    const scrollPos = window.scrollY + 100;
+
+    sections.forEach(sec => {
+      const top = sec.offsetTop;
+      const height = sec.offsetHeight;
+      const id = sec.getAttribute('id');
+      if (scrollPos >= top && scrollPos < top + height) {
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === `#${id}`) {
+            link.classList.add('active');
+          }
+        });
+      }
+    });
+  });
 }
 
 /* ==========================================
-   2. CATÁLOGO DE RAÇAS & FILTROS
+   2. NOVA SEÇÃO: TIPOS & METODOLOGIAS DE ADESTRAMENTO
+   ========================================== */
+function renderTrainingTypes() {
+  const methodsGrid = document.getElementById('methodsGrid');
+  if (!methodsGrid || typeof TRAINING_TYPES === 'undefined') return;
+
+  methodsGrid.innerHTML = TRAINING_TYPES.map(type => `
+    <div class="method-card">
+      <div class="method-header">
+        <div class="method-icon">${type.icon}</div>
+        <div class="method-title-box">
+          <h3>${type.name}</h3>
+          <span class="method-badge ${type.tagColor}">${type.badge}</span>
+        </div>
+      </div>
+
+      <p class="method-desc">${type.description}</p>
+
+      <div class="method-pros-cons">
+        <h4>✅ Principais Benefícios:</h4>
+        <ul>
+          ${type.pros.map(p => `<li>• ${p}</li>`).join('')}
+        </ul>
+        <h4 style="color: var(--primary-dark); margin-top: 0.5rem;">⚠️ Cuidados & Atenção:</h4>
+        <ul>
+          ${type.cons.map(c => `<li>• ${c}</li>`).join('')}
+        </ul>
+      </div>
+
+      <div class="method-best-for">
+        <strong>🎯 Para quem é indicado:</strong> ${type.bestFor}
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ==========================================
+   3. CATÁLOGO DE RAÇAS & FILTROS
    ========================================== */
 function renderBreedsGrid() {
-    const breedsGrid = document.getElementById('breedsGrid');
-    const breedCount = document.getElementById('breedCount');
-    if (!breedsGrid) return;
+  const breedsGrid = document.getElementById('breedsGrid');
+  const breedCount = document.getElementById('breedCount');
+  if (!breedsGrid || typeof BREEDS_DATA === 'undefined') return;
 
-    const filteredBreeds = BREEDS_DATA.filter(breed => {
-        // Search Filter
-        const matchesSearch = breed.name.toLowerCase().includes(filterState.search.toLowerCase()) ||
-            breed.description.toLowerCase().includes(filterState.search.toLowerCase());
+  const filteredBreeds = BREEDS_DATA.filter(breed => {
+    // Search Filter
+    const matchesSearch = breed.name.toLowerCase().includes(filterState.search.toLowerCase()) ||
+      breed.description.toLowerCase().includes(filterState.search.toLowerCase()) ||
+      (breed.recommendedMethod && breed.recommendedMethod.toLowerCase().includes(filterState.search.toLowerCase()));
 
-        // Size Filter
-        const matchesSize = filterState.size === 'todos' || breed.size === filterState.size;
+    // Size Filter
+    const matchesSize = filterState.size === 'todos' || breed.size === filterState.size;
 
-        // Energy Filter
-        const matchesEnergy = filterState.energy === 'todos' || breed.energy === filterState.energy;
+    // Energy Filter
+    const matchesEnergy = filterState.energy === 'todos' || breed.energy === filterState.energy;
 
-        // Ease Filter
-        const matchesEase = filterState.ease === 'todos' || breed.ease === filterState.ease;
+    // Ease Filter
+    const matchesEase = filterState.ease === 'todos' || breed.ease === filterState.ease;
 
-        return matchesSearch && matchesSize && matchesEnergy && matchesEase;
-    });
+    return matchesSearch && matchesSize && matchesEnergy && matchesEase;
+  });
 
-    if (breedCount) {
-        breedCount.textContent = filteredBreeds.length;
-    }
+  if (breedCount) {
+    breedCount.textContent = filteredBreeds.length;
+  }
 
-    if (filteredBreeds.length === 0) {
-        breedsGrid.innerHTML = `
+  if (filteredBreeds.length === 0) {
+    breedsGrid.innerHTML = `
       <div class="no-results">
         <span style="font-size: 3rem;">🐕🔍</span>
         <h3 style="margin: 1rem 0 0.5rem; font-size: 1.3rem;">Nenhuma raça encontrada</h3>
         <p style="color: var(--text-muted);">Tente ajustar os filtros ou buscar por outro termo.</p>
       </div>
     `;
-        return;
-    }
+    return;
+  }
 
-    breedsGrid.innerHTML = filteredBreeds.map(breed => `
+  breedsGrid.innerHTML = filteredBreeds.map(breed => `
     <article class="breed-card">
       <div class="breed-img-box">
         <img src="${breed.image}" alt="${breed.name}" class="breed-img" loading="lazy">
@@ -121,6 +158,9 @@ function renderBreedsGrid() {
           <span class="breed-tag tag-energy">⚡ ${breed.energyLabel}</span>
           <span class="breed-tag tag-ease">🎯 ${breed.easeLabel}</span>
         </div>
+        <div class="breed-method-pill">
+          💡 Método Ideal: ${breed.recommendedMethod || 'Positivo'}
+        </div>
         <p class="breed-description">${breed.description}</p>
         <button class="breed-btn" onclick="openBreedModal('${breed.id}')">
           Guia Completo & Dicas <span>→</span>
@@ -131,59 +171,57 @@ function renderBreedsGrid() {
 }
 
 function setupFilterEvents() {
-    const breedSearch = document.getElementById('breedSearch');
-    if (breedSearch) {
-        breedSearch.addEventListener('input', (e) => {
-            filterState.search = e.target.value;
-            renderBreedsGrid();
-        });
-    }
-
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    filterButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const type = btn.getAttribute('data-filter-type');
-            const val = btn.getAttribute('data-value');
-
-            // Set active button in group
-            const groupBtns = btn.parentElement.querySelectorAll('.filter-btn');
-            groupBtns.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-
-            // Update state
-            filterState[type] = val;
-            renderBreedsGrid();
-        });
+  const breedSearch = document.getElementById('breedSearch');
+  if (breedSearch) {
+    breedSearch.addEventListener('input', (e) => {
+      filterState.search = e.target.value;
+      renderBreedsGrid();
     });
+  }
+
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  filterButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const type = btn.getAttribute('data-filter-type');
+      const val = btn.getAttribute('data-value');
+
+      const groupBtns = btn.parentElement.querySelectorAll('.filter-btn');
+      groupBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      filterState[type] = val;
+      renderBreedsGrid();
+    });
+  });
 }
 
 /* ==========================================
-   3. MODAL DE DETALHES DA RAÇA
+   4. MODAL DE DETALHES DA RAÇA
    ========================================== */
 function setupModalEvents() {
-    const breedModal = document.getElementById('breedModal');
-    const modalCloseBtn = document.getElementById('modalCloseBtn');
+  const breedModal = document.getElementById('breedModal');
+  const modalCloseBtn = document.getElementById('modalCloseBtn');
 
-    if (modalCloseBtn && breedModal) {
-        modalCloseBtn.addEventListener('click', closeBreedModal);
-        breedModal.addEventListener('click', (e) => {
-            if (e.target === breedModal) closeBreedModal();
-        });
-    }
-
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeBreedModal();
+  if (modalCloseBtn && breedModal) {
+    modalCloseBtn.addEventListener('click', closeBreedModal);
+    breedModal.addEventListener('click', (e) => {
+      if (e.target === breedModal) closeBreedModal();
     });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeBreedModal();
+  });
 }
 
 window.openBreedModal = function (breedId) {
-    const breed = BREEDS_DATA.find(b => b.id === breedId);
-    const breedModal = document.getElementById('breedModal');
-    const modalBody = document.getElementById('modalBody');
+  const breed = BREEDS_DATA.find(b => b.id === breedId);
+  const breedModal = document.getElementById('breedModal');
+  const modalBody = document.getElementById('modalBody');
 
-    if (!breed || !breedModal || !modalBody) return;
+  if (!breed || !breedModal || !modalBody) return;
 
-    modalBody.innerHTML = `
+  modalBody.innerHTML = `
     <div class="modal-header-banner">
       <img src="${breed.image}" alt="${breed.name}" class="modal-header-img">
       <div class="modal-header-overlay">
@@ -198,14 +236,14 @@ window.openBreedModal = function (breedId) {
       <div class="modal-meta-row">
         <span class="modal-meta-pill">⚡ ${breed.energyLabel}</span>
         <span class="modal-meta-pill">🎯 ${breed.easeLabel}</span>
-        <span class="modal-meta-pill">🏷️ ${breed.temperament.join(', ')}</span>
+        <span class="modal-meta-pill">🎓 Método: ${breed.recommendedMethod || 'Positivo'}</span>
       </div>
 
       <p style="font-size: 1.05rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 1.5rem;">
         ${breed.description}
       </p>
 
-      <h4 class="modal-section-title">💡 Método de Treino Ideal</h4>
+      <h4 class="modal-section-title">💡 Método de Treino Recomendado</h4>
       <p style="font-size: 0.95rem; color: var(--text-main); margin-bottom: 1.25rem;">
         ${breed.method}
       </p>
@@ -224,62 +262,60 @@ window.openBreedModal = function (breedId) {
     </div>
   `;
 
-    breedModal.classList.add('active');
-    document.body.style.overflow = 'hidden';
+  breedModal.classList.add('active');
+  document.body.style.overflow = 'hidden';
 };
 
 function closeBreedModal() {
-    const breedModal = document.getElementById('breedModal');
-    if (breedModal) {
-        breedModal.classList.remove('active');
-        document.body.style.overflow = '';
-    }
+  const breedModal = document.getElementById('breedModal');
+  if (breedModal) {
+    breedModal.classList.remove('active');
+    document.body.style.overflow = '';
+  }
 }
 
 /* ==========================================
-   4. TEMPERAMENTOS POR RAÇA
+   5. TEMPERAMENTOS POR RAÇA
    ========================================== */
 function renderTemperaments() {
-    const temperamentsGrid = document.getElementById('temperamentsGrid');
-    if (!temperamentsGrid) return;
+  const temperamentsGrid = document.getElementById('temperamentsGrid');
+  if (!temperamentsGrid || typeof TEMPERAMENTS_SUMMARY === 'undefined') return;
 
-    temperamentsGrid.innerHTML = TEMPERAMENTS_SUMMARY.map(item => `
+  temperamentsGrid.innerHTML = TEMPERAMENTS_SUMMARY.map(item => `
     <div class="temperament-card">
       <div class="temperament-icon">${item.icon}</div>
       <h3>${item.title}</h3>
       <div class="temperament-breeds">Exemplos: ${item.breeds}</div>
       <p><strong>Perfil:</strong> ${item.traits}</p>
       <div class="temperament-box">
-        <strong>Método de Treino:</strong> ${item.method}
+        <strong>Método Recomendado:</strong> ${item.method}
       </div>
     </div>
   `).join('');
 }
 
 /* ==========================================
-   5. COMPORTAMENTO POR FASE DA VIDA
+   6. COMPORTAMENTO POR FASE DA VIDA
    ========================================== */
 let activeStageId = 'filhote';
 
 function renderLifeStages() {
-    const stagesTabs = document.getElementById('stagesTabs');
-    const stageContentCard = document.getElementById('stageContentCard');
+  const stagesTabs = document.getElementById('stagesTabs');
+  const stageContentCard = document.getElementById('stageContentCard');
 
-    if (!stagesTabs || !stageContentCard) return;
+  if (!stagesTabs || !stageContentCard || typeof LIFE_STAGES === 'undefined') return;
 
-    // Render tabs
-    stagesTabs.innerHTML = LIFE_STAGES.map(stage => `
+  stagesTabs.innerHTML = LIFE_STAGES.map(stage => `
     <button class="stage-tab-btn ${stage.id === activeStageId ? 'active' : ''}" onclick="switchLifeStage('${stage.id}')">
       <span>${stage.icon}</span>
       <span>${stage.title}</span>
     </button>
   `).join('');
 
-    // Render Active Stage Content
-    const currentStage = LIFE_STAGES.find(s => s.id === activeStageId);
-    if (!currentStage) return;
+  const currentStage = LIFE_STAGES.find(s => s.id === activeStageId);
+  if (!currentStage) return;
 
-    stageContentCard.innerHTML = `
+  stageContentCard.innerHTML = `
     <div class="stage-media">
       <img src="${currentStage.image}" alt="${currentStage.title}">
       <span class="stage-badge-overlay">${currentStage.badge}</span>
@@ -306,34 +342,18 @@ function renderLifeStages() {
 }
 
 window.switchLifeStage = function (stageId) {
-    activeStageId = stageId;
-    renderLifeStages();
+  activeStageId = stageId;
+  renderLifeStages();
 };
 
 /* ==========================================
-   6. TREINAMENTOS ESPECÍFICOS & COMANDOS
+   7. COMANDOS BÁSICOS
    ========================================== */
-function renderTechniques() {
-    const techniquesGrid = document.getElementById('techniquesGrid');
-    if (!techniquesGrid) return;
-
-    techniquesGrid.innerHTML = TRAINING_TECHNIQUES.map(tech => `
-    <div class="technique-card">
-      <div class="technique-icon">${tech.icon}</div>
-      <h3>${tech.title}</h3>
-      <p>${tech.description}</p>
-      <ul class="technique-points">
-        ${tech.points.map(pt => `<li>${pt}</li>`).join('')}
-      </ul>
-    </div>
-  `).join('');
-}
-
 function renderCommands() {
-    const commandsGrid = document.getElementById('commandsGrid');
-    if (!commandsGrid) return;
+  const commandsGrid = document.getElementById('commandsGrid');
+  if (!commandsGrid || typeof BASIC_COMMANDS === 'undefined') return;
 
-    commandsGrid.innerHTML = BASIC_COMMANDS.map(cmd => `
+  commandsGrid.innerHTML = BASIC_COMMANDS.map(cmd => `
     <div class="command-card">
       <h4>${cmd.name}</h4>
       <p>${cmd.steps}</p>
@@ -342,25 +362,25 @@ function renderCommands() {
 }
 
 /* ==========================================
-   7. QUIZ INTERATIVO
+   8. QUIZ INTERATIVO
    ========================================== */
 function initQuiz() {
-    renderQuizStep();
+  renderQuizStep();
 }
 
 function renderQuizStep() {
-    const quizBody = document.getElementById('quizBody');
-    if (!quizBody) return;
+  const quizBody = document.getElementById('quizBody');
+  if (!quizBody || typeof QUIZ_QUESTIONS === 'undefined') return;
 
-    if (quizState.currentStep >= QUIZ_QUESTIONS.length) {
-        renderQuizResult();
-        return;
-    }
+  if (quizState.currentStep >= QUIZ_QUESTIONS.length) {
+    renderQuizResult();
+    return;
+  }
 
-    const currentQ = QUIZ_QUESTIONS[quizState.currentStep];
-    const progressPercent = ((quizState.currentStep + 1) / QUIZ_QUESTIONS.length) * 100;
+  const currentQ = QUIZ_QUESTIONS[quizState.currentStep];
+  const progressPercent = ((quizState.currentStep + 1) / QUIZ_QUESTIONS.length) * 100;
 
-    quizBody.innerHTML = `
+  quizBody.innerHTML = `
     <div class="quiz-step-container">
       <div class="quiz-progress-bar">
         <div class="quiz-progress-fill" style="width: ${progressPercent}%;"></div>
@@ -383,47 +403,41 @@ function renderQuizStep() {
 }
 
 window.selectQuizAnswer = function (questionId, value) {
-    quizState.answers[questionId] = value;
-    quizState.currentStep++;
-    renderQuizStep();
+  quizState.answers[questionId] = value;
+  quizState.currentStep++;
+  renderQuizStep();
 };
 
 function renderQuizResult() {
-    const quizBody = document.getElementById('quizBody');
-    if (!quizBody) return;
+  const quizBody = document.getElementById('quizBody');
+  if (!quizBody) return;
 
-    // Gerar recomendação com base nas respostas
-    const ageAns = quizState.answers[1];
-    const energyAns = quizState.answers[2];
-    const challengeAns = quizState.answers[3];
+  const ageAns = quizState.answers[1];
+  const energyAns = quizState.answers[2];
+  const methodPreference = quizState.answers[3];
 
-    let profileTitle = 'Plano de Adestramento Positivo Personalizado';
-    let advice = '';
+  let methodTitle = 'Adestramento Positivo (Reforço Positivo)';
+  let advice = '';
 
-    if (ageAns === 'filhote') {
-        advice += '<strong>Foco Principal:</strong> Foco total na janela de socialização antes dos 6 meses, desfralde no tapete higiênico e redirecionamento das mordidas de dentição. ';
-    } else if (ageAns === 'juvenil') {
-        advice += '<strong>Foco Principal:</strong> Gasto diário de energia física e mental! Seu cão está na adolescência canina, então estabeleça limites com paciência e reforço positivo. ';
-    } else if (ageAns === 'idoso') {
-        advice += '<strong>Foco Principal:</strong> Exercícios de baixo impacto articular, estímulo mental através de brinquedos de lambedura (Lick mats) e paciência dobrada. ';
-    } else {
-        advice += '<strong>Foco Principal:</strong> Consolidação de comandos avançados, enriquecimento ambiental diário e manutenção do vínculo positivo. ';
-    }
+  if (methodPreference === 'balanceado') {
+    methodTitle = 'Adestramento Balanceado (Balanced Training)';
+    advice = '<strong>Método Recomendado:</strong> Seu perfil indica o uso do Adestramento Balanceado. Utilize recompensas de valor para motivar o cão nos comandos de obediência, acompanhadas de limites claros e marcadores vocais de correção neutra para prevenir condutas indesejadas.';
+  } else if (methodPreference === 'comportamental') {
+    methodTitle = 'Adestramento Científico / Comportamental (Clicker Training)';
+    advice = '<strong>Método Recomendado:</strong> Seu cão se beneficiará imensamente do Clicker Training e técnicas de descondicionamento! Use o marcador sonoro para marcar momentos exatos de calma e autocontrole diante de estímulos.';
+  } else if (methodPreference === 'esportivo') {
+    methodTitle = 'Treinamento Esportivo & Trabalho (Agility / Faro)';
+    advice = '<strong>Método Recomendado:</strong> O perfil do seu pet pede gasto de energia em alto nível! Inscreva-o em treinos de Agility, percursos com obstáculos e jogos de faro (Nosework) para canalizar o instinto de trabalho.';
+  } else {
+    methodTitle = 'Adestramento Positivo (Reforço Positivo - R+)';
+    advice = '<strong>Método Recomendado:</strong> O Adestramento 100% Positivo é a escolha ideal! Recompense os acertos com petiscos macios e carinho, criando um ambiente seguro e fortalecendo a relação sem estresse ou medo.';
+  }
 
-    if (challengeAns === 'desfralde') {
-        advice += '<br><br><strong>Recomendação Prática:</strong> Leve o cão ao banheiro de 15 a 30 minutos após comer e recompense com petiscos super gostosos exatamente no instante que fizer certo.';
-    } else if (challengeAns === 'guia') {
-        advice += '<br><br><strong>Recomendação Prática:</strong> Treine a caminhada sem puxar dentro de casa primeiro, premiando o cão por olhar para você sempre que a guia ficar frouxa.';
-    } else if (challengeAns === 'ansiedade') {
-        advice += '<br><br><strong>Recomendação Prática:</strong> Deixe brinquedos recheados com comida congelada quando for sair e evite despedidas emocionadas ao sair ou voltar.';
-    } else {
-        advice += '<br><br><strong>Recomendação Prática:</strong> Inicie o Clicker Training para ensinar truques desafiadores como buscar brinquedos pelo nome e percursos de agilidade.';
-    }
-
-    quizBody.innerHTML = `
+  quizBody.innerHTML = `
     <div class="quiz-step-container quiz-result-card">
-      <div class="quiz-result-icon">🎉</div>
-      <h3>${profileTitle}</h3>
+      <div class="quiz-result-icon">🎓</div>
+      <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Diagnóstico do Seu Cão</h3>
+      <h4 style="color: var(--primary); font-size: 1.3rem; margin-bottom: 1.25rem;">${methodTitle}</h4>
       
       <div class="quiz-result-box">
         <p>${advice}</p>
@@ -435,19 +449,19 @@ function renderQuizResult() {
 }
 
 window.restartQuiz = function () {
-    quizState.currentStep = 0;
-    quizState.answers = {};
-    renderQuizStep();
+  quizState.currentStep = 0;
+  quizState.answers = {};
+  renderQuizStep();
 };
 
 /* ==========================================
-   8. PERGUNTAS FREQUENTES (FAQ)
+   9. PERGUNTAS FREQUENTES (FAQ)
    ========================================== */
 function renderFAQ() {
-    const faqAccordion = document.getElementById('faqAccordion');
-    if (!faqAccordion) return;
+  const faqAccordion = document.getElementById('faqAccordion');
+  if (!faqAccordion || typeof FAQ_DATA === 'undefined') return;
 
-    faqAccordion.innerHTML = FAQ_DATA.map((item, idx) => `
+  faqAccordion.innerHTML = FAQ_DATA.map((item, idx) => `
     <div class="faq-item ${idx === 0 ? 'open' : ''}" id="faq-${idx}">
       <button class="faq-button" onclick="toggleFAQ(${idx})">
         <span>${item.question}</span>
@@ -461,33 +475,31 @@ function renderFAQ() {
 }
 
 window.toggleFAQ = function (idx) {
-    const targetItem = document.getElementById(`faq-${idx}`);
-    if (!targetItem) return;
+  const targetItem = document.getElementById(`faq-${idx}`);
+  if (!targetItem) return;
 
-    const isOpen = targetItem.classList.contains('open');
+  const isOpen = targetItem.classList.contains('open');
 
-    // Fechar todos
-    document.querySelectorAll('.faq-item').forEach(item => {
-        item.classList.remove('open');
-    });
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.classList.remove('open');
+  });
 
-    // Se não estava aberto, abrir este
-    if (!isOpen) {
-        targetItem.classList.add('open');
-    }
+  if (!isOpen) {
+    targetItem.classList.add('open');
+  }
 };
 
 /* ==========================================
-   9. FORMULÁRIO DE CONTATO
+   10. FORMULÁRIO DE CONTATO
    ========================================== */
 window.showFormSuccess = function () {
-    const form = document.getElementById('contactForm');
-    const successMsg = document.getElementById('formSuccessMessage');
-    if (form && successMsg) {
-        form.reset();
-        successMsg.classList.remove('hidden');
-        setTimeout(() => {
-            successMsg.classList.add('hidden');
-        }, 5000);
-    }
+  const form = document.getElementById('contactForm');
+  const successMsg = document.getElementById('formSuccessMessage');
+  if (form && successMsg) {
+    form.reset();
+    successMsg.classList.remove('hidden');
+    setTimeout(() => {
+      successMsg.classList.add('hidden');
+    }, 5000);
+  }
 };

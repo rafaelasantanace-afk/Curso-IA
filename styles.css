@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CÃO SÁBIO - DESIGN SYSTEM & STYLESHEET
+   CÃO SÁBIO - DESIGN SYSTEM & STYLESHEET (VERSÃO EXPANDIDA)
    Paleta: Tons Terrosos, Verde Floresta, Laranja Terracota, Creme & Areia
    ========================================================================== */
 
@@ -11,7 +11,7 @@
   --secondary-dark: #1F3F2F;
   --secondary-light: #EBF3EF;
   --accent: #E8A838;
-  
+
   --bg-main: #FAF7F2;
   --bg-card: #FFFFFF;
   --bg-sand: #F3ECE1;
@@ -40,7 +40,9 @@
 }
 
 /* Reset Base */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -70,7 +72,9 @@ a {
   text-decoration: none;
 }
 
-button, input, textarea {
+button,
+input,
+textarea {
   font-family: inherit;
   font-size: inherit;
 }
@@ -88,7 +92,12 @@ button, input, textarea {
 }
 
 /* Typography & Headings */
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-heading);
   color: var(--text-main);
   line-height: 1.25;
@@ -233,19 +242,20 @@ h1, h2, h3, h4, h5, h6 {
 .nav-list {
   display: flex;
   align-items: center;
-  gap: 1.75rem;
+  gap: 1.5rem;
   list-style: none;
 }
 
 .nav-link {
   font-weight: 500;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   color: var(--text-muted);
   transition: var(--transition);
   position: relative;
 }
 
-.nav-link:hover, .nav-link.active {
+.nav-link:hover,
+.nav-link.active {
   color: var(--secondary);
   font-weight: 700;
 }
@@ -283,7 +293,7 @@ h1, h2, h3, h4, h5, h6 {
 .hero-section {
   padding: 4rem 0 5rem;
   background: radial-gradient(circle at 80% 20%, rgba(224, 109, 68, 0.08) 0%, transparent 50%),
-              radial-gradient(circle at 10% 80%, rgba(46, 90, 68, 0.08) 0%, transparent 50%);
+    radial-gradient(circle at 10% 80%, rgba(46, 90, 68, 0.08) 0%, transparent 50%);
 }
 
 .hero-container {
@@ -413,6 +423,108 @@ h1, h2, h3, h4, h5, h6 {
 .badge-bottom {
   bottom: 2rem;
   right: -1.5rem;
+}
+
+/* ==========================================
+   SEÇÃO METODOLOGIAS DE ADESTRAMENTO
+   ========================================== */
+.section-metodos {
+  background-color: var(--bg-sand);
+}
+
+.methods-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+.method-card {
+  background-color: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+}
+
+.method-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(46, 90, 68, 0.3);
+}
+
+.method-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.method-icon {
+  font-size: 2.5rem;
+  background-color: var(--bg-main);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.method-title-box h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.method-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-sm);
+  margin-top: 0.25rem;
+}
+
+.method-desc {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+  flex-grow: 1;
+}
+
+.method-pros-cons {
+  background-color: var(--bg-main);
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  margin-bottom: 1.25rem;
+  font-size: 0.85rem;
+}
+
+.method-pros-cons h4 {
+  font-size: 0.85rem;
+  color: var(--secondary);
+  margin-bottom: 0.4rem;
+}
+
+.method-pros-cons ul {
+  list-style: none;
+  margin-bottom: 0.75rem;
+}
+
+.method-pros-cons li {
+  margin-bottom: 0.25rem;
+  color: var(--text-muted);
+}
+
+.method-best-for {
+  font-size: 0.85rem;
+  background-color: var(--secondary-light);
+  color: var(--secondary-dark);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
 }
 
 /* Catálogo & Filtros */
@@ -602,11 +714,26 @@ h1, h2, h3, h4, h5, h6 {
   color: #065F46;
 }
 
+.tag-danger {
+  background-color: #FEE2E2;
+  color: #991B1B;
+}
+
 .breed-description {
   font-size: 0.9rem;
   color: var(--text-muted);
   margin-bottom: 1.25rem;
   flex-grow: 1;
+}
+
+.breed-method-pill {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--primary);
+  background-color: var(--primary-light);
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--radius-sm);
+  margin-bottom: 1rem;
 }
 
 .breed-btn {
@@ -642,7 +769,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Section Temperamentos */
 .section-temperamentos {
-  background-color: var(--bg-sand);
+  background-color: var(--bg-main);
 }
 
 .temperaments-grid {
@@ -856,70 +983,12 @@ h1, h2, h3, h4, h5, h6 {
   background-color: var(--bg-sand);
 }
 
-.techniques-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.75rem;
-  margin-bottom: 3.5rem;
-}
-
-.technique-card {
-  background-color: var(--bg-card);
-  border-radius: var(--radius-md);
-  padding: 2rem;
-  box-shadow: var(--shadow-sm);
-  border: 1px solid var(--border-color);
-}
-
-.technique-icon {
-  font-size: 2.5rem;
-  margin-bottom: 1rem;
-}
-
-.technique-card h3 {
-  font-size: 1.35rem;
-  margin-bottom: 0.75rem;
-}
-
-.technique-card p {
-  font-size: 0.92rem;
-  color: var(--text-muted);
-  margin-bottom: 1.25rem;
-}
-
-.technique-points {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-
-.technique-points li {
-  font-size: 0.88rem;
-  font-weight: 500;
-  display: flex;
-  align-items: flex-start;
-  gap: 0.5rem;
-}
-
-.technique-points li::before {
-  content: "✓";
-  color: var(--secondary);
-  font-weight: 800;
-}
-
 .commands-wrapper {
   background-color: var(--bg-card);
   border-radius: var(--radius-lg);
   padding: 2.5rem;
   box-shadow: var(--shadow-sm);
   border: 1px solid var(--border-color);
-}
-
-.commands-title {
-  font-size: 1.6rem;
-  margin-bottom: 1.5rem;
-  text-align: center;
 }
 
 .commands-grid {
@@ -1209,7 +1278,8 @@ h1, h2, h3, h4, h5, h6 {
   margin-bottom: 0.4rem;
 }
 
-.form-group input, .form-group textarea {
+.form-group input,
+.form-group textarea {
   width: 100%;
   padding: 0.8rem 1rem;
   border: 1.5px solid var(--border-color);
@@ -1218,7 +1288,8 @@ h1, h2, h3, h4, h5, h6 {
   transition: var(--transition);
 }
 
-.form-group input:focus, .form-group textarea:focus {
+.form-group input:focus,
+.form-group textarea:focus {
   border-color: var(--primary);
   box-shadow: 0 0 0 3px rgba(224, 109, 68, 0.15);
 }
@@ -1262,7 +1333,8 @@ h1, h2, h3, h4, h5, h6 {
   color: #FFF;
 }
 
-.footer-links h4, .footer-social h4 {
+.footer-links h4,
+.footer-social h4 {
   color: #FFF;
   font-size: 1.1rem;
   margin-bottom: 1.25rem;
@@ -1384,7 +1456,7 @@ h1, h2, h3, h4, h5, h6 {
 .modal-header-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 60%);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, transparent 60%);
   display: flex;
   align-items: flex-end;
   padding: 2rem;
@@ -1446,7 +1518,10 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Responsividade Media Queries */
 @media (max-width: 992px) {
-  .hero-container, .stage-content-card, .contact-grid {
+
+  .hero-container,
+  .stage-content-card,
+  .contact-grid {
     grid-template-columns: 1fr;
     gap: 2.5rem;
   }
