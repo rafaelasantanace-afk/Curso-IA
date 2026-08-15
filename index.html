@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CãoSábio | Guia Completo de Adestramento Canino & Raças</title>
     <meta name="description"
-        content="Guia completo sobre os diferentes tipos de adestramento canino (Positivo, Balanceado, Comportamental, Tradicional, Espelhamento e Esportivo). Descubra a raça, temperamento e método ideal!">
+        content="Guia completo sobre os diferentes tipos de adestramento canino (Positivo, Balanceado, Comportamental, Tradicional, Espelhamento e Esportivo). Descubra a raça, temperamento e comandos por níveis!">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,6 +36,7 @@
                     <li><a href="#racas" class="nav-link">Raças</a></li>
                     <li><a href="#temperamentos" class="nav-link">Temperamentos</a></li>
                     <li><a href="#fases" class="nav-link">Fases da Vida</a></li>
+                    <li><a href="#treinamentos" class="nav-link">Comandos</a></li>
                     <li><a href="#quiz" class="nav-link">Quiz</a></li>
                     <li><a href="#faq" class="nav-link">FAQ</a></li>
                     <li><a href="#contato" class="nav-link btn-nav-cta">Contato</a></li>
@@ -60,15 +61,20 @@
                         o método certo</h1>
                     <p class="hero-subtitle">
                         Conheça todos os tipos de adestramento (Positivo, Balanceado, Comportamental, Espelhamento e
-                        Esportivo), entenda o temperamento único da raça do seu cão e encontre a metodologia perfeita.
+                        Esportivo), entenda o temperamento único da sua raça e aprenda comandos do básico ao avançado.
                     </p>
                     <div class="hero-actions">
-                        <a href="#metodos" class="btn btn-primary">Conhecer Tipos de Treino</a>
-                        <a href="#racas" class="btn btn-secondary">Explorar Raças</a>
+                        <a href="#treinamentos" class="btn btn-primary">Ver Comandos por Nível</a>
+                        <a href="#metodos" class="btn btn-secondary">Conhecer Tipos de Treino</a>
                         <a href="#quiz" class="btn btn-outline">Fazer Quiz "Cão Ideal"</a>
                     </div>
 
                     <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">18</span>
+                            <span class="stat-label">Comandos por Níveis</span>
+                        </div>
+                        <div class="stat-divider"></div>
                         <div class="stat-item">
                             <span class="stat-number">6</span>
                             <span class="stat-label">Métodos de Adestramento</span>
@@ -77,11 +83,6 @@
                         <div class="stat-item">
                             <span class="stat-number">12+</span>
                             <span class="stat-label">Raças Populares Guia</span>
-                        </div>
-                        <div class="stat-divider"></div>
-                        <div class="stat-item">
-                            <span class="stat-number">4</span>
-                            <span class="stat-label">Fases da Vida</span>
                         </div>
                     </div>
                 </div>
@@ -93,8 +94,8 @@
                         <div class="floating-badge badge-top">
                             <span class="badge-icon">🦴</span>
                             <div class="badge-text">
-                                <strong>Reforço Positivo & Clicker</strong>
-                                <small>Aprendizado Rápido</small>
+                                <strong>Comandos Básicos & Avançados</strong>
+                                <small>Passo a Passo Ilus.</small>
                             </div>
                         </div>
                         <div class="floating-badge badge-bottom">
@@ -109,7 +110,7 @@
             </div>
         </section>
 
-        <!-- SEÇÃO NOVA: TIPOS & METODOLOGIAS DE ADESTRAMENTO -->
+        <!-- SEÇÃO TIPOS & METODOLOGIAS DE ADESTRAMENTO -->
         <section class="section section-metodos" id="metodos">
             <div class="container">
                 <div class="section-header center">
@@ -263,22 +264,38 @@
             </div>
         </section>
 
-        <!-- Treinamentos Específicos e Comandos -->
+        <!-- SEÇÃO: COMANDOS POR NÍVEIS (BÁSICO, INTERMEDIÁRIO E AVANÇADO) -->
         <section class="section section-treinamentos" id="treinamentos">
             <div class="container">
-                <div class="section-header">
-                    <span class="section-tag">Prática de Campo</span>
-                    <h2 class="section-title">Comandos Básicos de Obediência</h2>
+                <div class="section-header center">
+                    <span class="section-tag">Guia Prático Passo a Passo</span>
+                    <h2 class="section-title">Comandos de Adestramento por Níveis</h2>
                     <p class="section-description">
-                        Independentemente da metodologia escolhida, confira o passo a passo para ensinar os comandos
-                        fundamentais de convivência.
+                        Evolua a educação do seu cão gradualmente. Escolha o nível de aprendizado e siga o passo a passo
+                        detalhado para cada comando.
                     </p>
                 </div>
 
-                <!-- Commands Box -->
+                <!-- Filter Buttons por Nível de Comando -->
+                <div class="command-level-tabs" id="commandLevelTabs">
+                    <button class="command-level-btn active" onclick="filterCommands('todos')">
+                        ✨ Todos os Níveis (18)
+                    </button>
+                    <button class="command-level-btn level-basico-btn" onclick="filterCommands('basico')">
+                        🟢 Nível Básico (6)
+                    </button>
+                    <button class="command-level-btn level-intermediario-btn" onclick="filterCommands('intermediario')">
+                        🟡 Nível Intermediário (6)
+                    </button>
+                    <button class="command-level-btn level-avancado-btn" onclick="filterCommands('avancado')">
+                        🔴 Nível Avançado (6)
+                    </button>
+                </div>
+
+                <!-- Commands Grid -->
                 <div class="commands-wrapper">
-                    <div class="commands-grid" id="commandsGrid">
-                        <!-- Populated by JS -->
+                    <div class="commands-grid-full" id="commandsGrid">
+                        <!-- Dynamically populated via app.js -->
                     </div>
                 </div>
             </div>
@@ -310,7 +327,7 @@
                     <h2 class="section-title">Perguntas Frequentes</h2>
                     <p class="section-description">
                         Respostas diretas para as principais dúvidas sobre metodologias, adestramento positivo,
-                        balanceado e comportamento canino.
+                        balanceado e comandos por níveis.
                     </p>
                 </div>
 
@@ -418,6 +435,7 @@
                     <li><a href="#racas">Catálogo de Raças</a></li>
                     <li><a href="#temperamentos">Temperamentos</a></li>
                     <li><a href="#fases">Fases da Vida</a></li>
+                    <li><a href="#treinamentos">Comandos por Níveis</a></li>
                     <li><a href="#quiz">Quiz Cão Ideal</a></li>
                 </ul>
             </div>

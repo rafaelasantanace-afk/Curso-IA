@@ -1,6 +1,5 @@
 /* ==========================================================================
-   CÃO SÁBIO - DESIGN SYSTEM & STYLESHEET (VERSÃO EXPANDIDA)
-   Paleta: Tons Terrosos, Verde Floresta, Laranja Terracota, Creme & Areia
+   CÃO SÁBIO - DESIGN SYSTEM & STYLESHEET (VERSÃO COM COMANDOS POR NÍVEL)
    ========================================================================== */
 
 :root {
@@ -242,13 +241,13 @@ h6 {
 .nav-list {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1.25rem;
   list-style: none;
 }
 
 .nav-link {
   font-weight: 500;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   color: var(--text-muted);
   transition: var(--transition);
   position: relative;
@@ -978,9 +977,46 @@ h6 {
   color: var(--primary-dark);
 }
 
-/* Treinamentos Específicos */
+/* ==========================================
+   SEÇÃO: COMANDOS POR NÍVEL (BÁSICO, INTERMEDIÁRIO E AVANÇADO)
+   ========================================== */
 .section-treinamentos {
   background-color: var(--bg-sand);
+}
+
+.command-level-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.command-level-btn {
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-card);
+  color: var(--text-muted);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.command-level-btn:hover {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+}
+
+.command-level-btn.active {
+  background-color: var(--secondary);
+  color: #FFF;
+  border-color: var(--secondary);
+  box-shadow: var(--shadow-sm);
 }
 
 .commands-wrapper {
@@ -991,28 +1027,95 @@ h6 {
   border: 1px solid var(--border-color);
 }
 
-.commands-grid {
+.commands-grid-full {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
 }
 
-.command-card {
+.command-card-rich {
   background-color: var(--bg-main);
-  padding: 1.25rem;
   border-radius: var(--radius-md);
+  padding: 1.5rem;
   border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition);
 }
 
-.command-card h4 {
-  font-size: 1.1rem;
-  color: var(--primary);
-  margin-bottom: 0.5rem;
+.command-card-rich:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
 }
 
-.command-card p {
+.command-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.command-icon-large {
+  font-size: 2rem;
+}
+
+.badge-level {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+}
+
+.badge-basico {
+  background-color: #D1FAE5;
+  color: #065F46;
+}
+
+.badge-intermediario {
+  background-color: #FEF3C7;
+  color: #92400E;
+}
+
+.badge-avancado {
+  background-color: #FEE2E2;
+  color: #991B1B;
+}
+
+.command-card-rich h4 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: 0.4rem;
+}
+
+.command-intro {
   font-size: 0.88rem;
   color: var(--text-muted);
+  margin-bottom: 1rem;
+  flex-grow: 1;
+}
+
+.command-steps-box {
+  background-color: var(--bg-card);
+  padding: 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  margin-bottom: 1rem;
+  border-left: 3px solid var(--secondary);
+}
+
+.command-steps-box strong {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--secondary-dark);
+  margin-bottom: 0.3rem;
+}
+
+.command-tip-box {
+  background-color: var(--primary-light);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  color: var(--primary-dark);
 }
 
 /* Quiz Interativo */

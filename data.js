@@ -1,4 +1,4 @@
-// Base de Dados de Adestramento Canino - CãoSábio (Versão Expandida)
+// Base de Dados de Adestramento Canino - CãoSábio (Versão com Comandos por Nível)
 
 // 1. MÉTODOS E TIPOS DE ADESTRAMENTO CANINO
 const TRAINING_TYPES = [
@@ -563,23 +563,210 @@ const LIFE_STAGES = [
     }
 ];
 
-// 5. COMANDOS BÁSICOS
-const BASIC_COMMANDS = [
+// 5. BASE COMPLETA DE COMANDOS ORGANIZADOS POR NÍVEL (BÁSICO, INTERMEDIÁRIO E AVANÇADO)
+const COMMANDS_BY_LEVEL = [
+    // 🟢 NÍVEL BÁSICO
     {
+        id: 'senta',
+        level: 'basico',
+        levelLabel: '🟢 Nível Básico',
+        levelBadgeClass: 'badge-basico',
+        icon: '🧘',
         name: '1. Senta',
-        steps: 'Segure o petisco na ponta do nariz do cão e mova-o para trás sobre a cabeça dele. Ao seguir o cheiro, a bunda naturalmente encostará no chão. Clique/Diga "Isso!" e entregue o prêmio.'
+        description: 'O comando fundamental para controle de ansiedade e início do adestramento.',
+        steps: 'Segure o petisco na ponta do nariz do cão e mova-o lentamente para trás sobre a cabeça dele. Ao seguir o cheiro, a bunda naturalmente encostará no chão. Clique/Diga "Isso!" e entregue o prêmio.',
+        rewardTip: 'Petisco macio de alto valor no exato segundo em que o bumbum tocar o chão.'
     },
     {
-        name: '2. Fica (Autocontrole)',
-        steps: 'Peça para o cão sentar. Diga "Fica" mostrando a palma da mão. Dê meio passo para trás. Se ele continuar sentado por 2 segundos, volte e recompense. Aumente o tempo gradualmente.'
+        id: 'deita',
+        level: 'basico',
+        levelLabel: '🟢 Nível Básico',
+        levelBadgeClass: 'badge-basico',
+        icon: '🛌',
+        name: '2. Deita',
+        description: 'Promove o relaxamento corporal e calma em momentos de agitação.',
+        steps: 'Com o cão sentado, leve o petisco do nariz reto em direção ao chão entre as patas dianteiras. Quando ele abaixar os cotovelos até o chão, marque com "Isso!" e entregue a recompensa.',
+        rewardTip: 'Alimente o cão mantendo o petisco no chão para ele não se levantar imediatamente.'
     },
     {
+        id: 'vem',
+        level: 'basico',
+        levelLabel: '🟢 Nível Básico',
+        levelBadgeClass: 'badge-basico',
+        icon: '🏃💨',
         name: '3. Vem (Chamada de Emergência)',
-        steps: 'Em local seguro, agache-se com braços abertos e voz alegre: "Vem!". Recompense com petiscos incríveis. NUNCA chame o cão para dar bronca.'
+        description: 'Comando de segurança vital para trazer o cão até você em qualquer situação.',
+        steps: 'Em local seguro, agache-se com braços abertos e voz alegre: "Vem!". Quando o cão corra até você, faça uma festa com petiscos. NUNCA chame o cão pelo nome para dar bronca ou medicação.',
+        rewardTip: 'Festa verbal efusiva combinada com múltiplos pedacinhos de queijo/frango.'
     },
     {
+        id: 'solta',
+        level: 'basico',
+        levelLabel: '🟢 Nível Básico',
+        levelBadgeClass: 'badge-basico',
+        icon: '🎾',
         name: '4. Solta / Troca',
-        steps: 'Nunca arranque objetos da boca do cão com força. Mostre um petisco de valor maior. Quando ele abrir a boca para pegar, diga "Solta", entregue o petisco e devolva o brinquedo.'
+        description: 'Evita a posse de objetos e o perigo de ingestão de corpos estranhos.',
+        steps: 'Nunca arranque objetos da boca com força. Mostre um petisco de valor MUITO maior perto do nariz dele. Quando ele abrir a boca para pegar o petisco, diga "Solta", entregue o prêmio e devolva o brinquedo.',
+        rewardTip: 'Ensine que entregar um objeto faz com que ele ganhe algo ainda melhor!'
+    },
+    {
+        id: 'fica',
+        level: 'basico',
+        levelLabel: '🟢 Nível Básico',
+        levelBadgeClass: 'badge-basico',
+        icon: '🛑',
+        name: '5. Fica (Autocontrole Inicial)',
+        description: 'Ensina o cão a manter a posição e controlar impulsos de sair correndo.',
+        steps: 'Peça para o cão sentar. Diga "Fica" mostrando a palma da mão estendida. Dê meio passo para trás. Se ele continuar parado por 3 segundos, volte e recompense. Aumente o tempo gradualmente.',
+        rewardTip: 'Aumente apenas um critério por vez: ou a distância, ou a duração.'
+    },
+    {
+        id: 'olha-pra-mim',
+        level: 'basico',
+        levelLabel: '🟢 Nível Básico',
+        levelBadgeClass: 'badge-basico',
+        icon: '👀',
+        name: '6. Olha pra Mim (Contato Visual)',
+        description: 'Estabelece foco direto no tutor antes de qualquer outro comando.',
+        steps: 'Leve o petisco do nariz do cão até a sua própria testa. No momento em que ele olhar nos seus olhos, diga "Isso!" e entregue o prisco. Com o tempo, use apenas o comando verbal "Foco".',
+        rewardTip: 'Premie qualquer contato visual espontâneo durante os passeios.'
+    },
+
+    // 🟡 NÍVEL INTERMEDIÁRIO
+    {
+        id: 'junto',
+        level: 'intermediario',
+        levelLabel: '🟡 Nível Intermediário',
+        levelBadgeClass: 'badge-intermediario',
+        icon: '🦮',
+        name: '7. Junto (Caminhada Sem Puxar)',
+        description: 'Transforma os passeios em momentos prazerosos e sem tensão na guia.',
+        steps: 'Segure petiscos ao lado da sua perna esquerda. Comece a andar. Recompense a cada 2 passos que o cão der mantendo a cabeça ao lado da sua perna. Se a guia esticar, pare imediatamente e vire na direção oposta.',
+        rewardTip: 'Passeio só continua com a guia frouxa. Guia esticada = estátua!'
+    },
+    {
+        id: 'cama',
+        level: 'intermediario',
+        levelLabel: '🟡 Nível Intermediário',
+        levelBadgeClass: 'badge-intermediario',
+        icon: '🏠',
+        name: '8. Cama / Lugar',
+        description: 'Ensina o cão a se dirigir a uma área de descanso quando chegam visitas.',
+        steps: 'Aponte para a caminha e guie o cão com o petisco até lá. Quando ele pisar com as 4 patas na caminha, peça "Deita", marque "Isso!" e entregue um mordedor recheado na caminha.',
+        rewardTip: 'Associe a caminha ao lugar mais relaxante da casa com brinquedos de roer.'
+    },
+    {
+        id: 'nao-toca',
+        level: 'intermediario',
+        levelLabel: '🟡 Nível Intermediário',
+        levelBadgeClass: 'badge-intermediario',
+        icon: '🍖',
+        name: '9. Não Toca / Espera a Comida',
+        description: 'Autocontrole absoluto diante de pratos de ração ou comida caindo no chão.',
+        steps: 'Coloque um petisco na mão fechada. O cão vai lamber e tentar pegar. Mantenha a mão fechada. No segundo em que ele afastar o focinho e parar de tentar pegar, abra a mão e entregue OUTRO petisco.',
+        rewardTip: 'O cão aprende que ignorar a comida tentadora faz com que ele ganhe a recompensa!'
+    },
+    {
+        id: 'cumprimentar-sem-pular',
+        level: 'intermediario',
+        levelLabel: '🟡 Nível Intermediário',
+        levelBadgeClass: 'badge-intermediario',
+        icon: '🐾',
+        name: '10. Cumprimentar no Chão (Não Pular)',
+        description: 'Ensina o cão a receber visitas com calma mantendo as patas no chão.',
+        steps: 'Ao entrar em casa, se o cão pular, cruze os braços, olhe para o teto e ignore-o totalmente (sem falar nem tocar). Assim que ele colocar as 4 patas no chão ou sentar, abaixe-se e dê carinho e petisco.',
+        rewardTip: 'Atenção e carinho só acontecem com as 4 patas em contato com o chão.'
+    },
+    {
+        id: 'da-a-pata',
+        level: 'intermediario',
+        levelLabel: '🟡 Nível Intermediário',
+        levelBadgeClass: 'badge-intermediario',
+        icon: '🤝',
+        name: '11. Dá a Pata',
+        description: 'Truque sociável e excelente para acostumar o cão a ter suas patas manuseadas.',
+        steps: 'Peça o "Senta". Feche um petisco na mão e apresente perto do peito do cão. Ele tentará usar a pata para abrir sua mão. Assim que a pata tocar na sua mão, abra os dedos e entregue o prêmio.',
+        rewardTip: 'Utilize para preparar o pet para o momento de cortar unhas ou limpar patinhas pós-passeio.'
+    },
+    {
+        id: 'quietinho',
+        level: 'intermediario',
+        levelLabel: '🟡 Nível Intermediário',
+        levelBadgeClass: 'badge-intermediario',
+        icon: '🤫',
+        name: '12. Quietinho / Silêncio',
+        description: 'Cessa latidos excessivos sob comando de forma calma e positiva.',
+        steps: 'Quando o cão latir para a campainha, deixe-o dar 2 latidos (alerta natural), vá até a porta, diga "Obrigado" e mostre um petisco super cheiroso. Ele vai parar de latir para cheirar. Diga "Quietinho" e entregue o prêmio.',
+        rewardTip: 'Nunca grite com o cão; ele achará que você está "latindo" junto com ele.'
+    },
+
+    // 🔴 NÍVEL AVANÇADO
+    {
+        id: 'rola',
+        level: 'avancado',
+        levelLabel: '🔴 Nível Avançado',
+        levelBadgeClass: 'badge-avancado',
+        icon: '🔄',
+        name: '13. Rola (Giro 360° no Chão)',
+        description: 'Truque divertido que exige flexibilidade, consciência corporal e foco.',
+        steps: 'Com o cão em "Deita", leve o petisco do focinho em direção à paleta do ombro dele, forçando a cabeça a olhar para trás. Conforme o corpo tombar de lado, continue o arco com a mão até ele completar a volta.',
+        rewardTip: 'Faça movimentos suaves com a mão para que o cão não perca o equilíbrio.'
+    },
+    {
+        id: 'guarda-brinquedos',
+        level: 'avancado',
+        levelLabel: '🔴 Nível Avançado',
+        levelBadgeClass: 'badge-avancado',
+        icon: '🧺',
+        name: '14. Guarda Brinquedos no Cesto',
+        description: 'O ápice da utilidade! O cão recolhe os objetos espalhados e coloca na caixa.',
+        steps: 'Ensine primeiro a pegar um brinquedo com a boca ("Pega") e caminhar até o cesto. Posicione a sua mão sobre o cesto e diga "Solta". Quando o objeto cair dentro do cesto, faça um grande prêmio.',
+        rewardTip: 'Treine a cadeia de comportamentos: Pegar -> Levar -> Soltar no cesto -> Ganhar festa!'
+    },
+    {
+        id: 'fica-fora-de-visao',
+        level: 'avancado',
+        levelLabel: '🔴 Nível Avançado',
+        levelBadgeClass: 'badge-avancado',
+        icon: '🙈',
+        name: '15. Fica Fora de Visão (Distância Extrema)',
+        description: 'O cão permanece na posição de Fica mesmo quando o tutor sai do cômodo.',
+        steps: 'Peça "Fica" e "Deita" na sala. Saia do cômodo por 3 segundos e volte. Recompense. Aumente o tempo fora de visão gradualmente de 5s para 30s e depois 2 minutos.',
+        rewardTip: 'Desenvolve máxima maturidade emocional e combate a dependência excessiva.'
+    },
+    {
+        id: 'busca-por-nome',
+        level: 'avancado',
+        levelLabel: '🔴 Nível Avançado',
+        levelBadgeClass: 'badge-avancado',
+        icon: '🧸',
+        name: '16. Buscar Objeto pelo Nome',
+        description: 'Estímulo cognitivo onde o cão diferencia "Bolinha" de "Urso" de "Corda".',
+        steps: 'Apresente apenas 1 brinquedo por vez (ex: "Urso"). Brinque e fale a palavra várias vezes. Depois, coloque o Urso ao lado de outro objeto neutro e peça "Cadê o Urso?". Premie quando ele focar no Urso.',
+        rewardTip: 'Cães inteligentes conseguem aprender mais de 30 nomes de objetos diferentes!'
+    },
+    {
+        id: 'fingir-de-morto',
+        level: 'avancado',
+        levelLabel: '🔴 Nível Avançado',
+        levelBadgeClass: 'badge-avancado',
+        icon: '💥',
+        name: '17. Fingir de Morto (Bang!)',
+        description: 'Truque cômico onde o cão tomba de lado e permanece imóvel ao sinal de arminha.',
+        steps: 'Peça para deitar. Faça o gesto de arma com os dedos e diga "Bang!". Guie a cabeça do cão de lado até encostar a bochecha no chão. Marque "Isso!" no momento em que ele congelar de lado.',
+        rewardTip: 'Aumente o tempo do congelamento antes de dar o petisco de liberação ("Ok!").'
+    },
+    {
+        id: 'tocar-campainha',
+        level: 'avancado',
+        levelLabel: '🔴 Nível Avançado',
+        levelBadgeClass: 'badge-avancado',
+        icon: '🔔',
+        name: '18. Tocar a Campainha para Ir ao Banheiro',
+        description: 'Comunicação direta do cão avisando o tutor que precisa sair para o xixi.',
+        steps: 'Pendure um sininho na maçaneta da porta de saída. Passe um pouco de pasta de amendoim ou petisco no sino. Quando o cão encostar o focinho e fizer barulho, abra a porta e leve-o ao banheiro.',
+        rewardTip: 'Associe imediatamente o som do sino à abertura da porta para o banheiro.'
     }
 ];
 
@@ -629,6 +816,14 @@ const QUIZ_QUESTIONS = [
 // 7. FAQ (PERGUNTAS FREQUENTES)
 const FAQ_DATA = [
     {
+        question: 'Qual a diferença entre os comandos Básicos, Intermediários e Avançados?',
+        answer: 'Os comandos Básicos (Senta, Deita, Vem, Fica, Solta, Olha pra Mim) constroem o foco e a segurança. Os Intermediários (Junto, Cama, Não Toca, Não Pular, Dá a Pata, Quietinho) resolvem problemas da convivência diária. Os Avançados (Rola, Guardar Brinquedos, Fica Fora de Visão, Buscar por Nome, Bang, Campainha) desafiam a inteligência e estimulam o cão mentamente.'
+    },
+    {
+        question: 'Quanto tempo leva para um cão dominar um comando novo?',
+        answer: 'Com sessões diárias de 5 a 10 minutos de reforço positivo, a maioria dos cães entende o mecanismo básico de um comando em 3 a 5 dias. Para que o comando seja automatizado sob distrações fortes (como na rua ou com visitas), leva de 3 a 6 semanas de repetição.'
+    },
+    {
         question: 'Qual a diferença entre Adestramento Positivo e Adestramento Balanceado?',
         answer: 'O Adestramento Positivo foca exclusivamente no reforço de comportamentos desejados usando prêmios, sem usar punições físicas ou intimidação. Já o Adestramento Balanceado combina o uso de recompensas para ensinar novos comandos com correções leves (como toques de guia ou marcadores vocais de erro) para interromper desobediências ou comportamentos indesejados.'
     },
@@ -637,16 +832,8 @@ const FAQ_DATA = [
         answer: 'Sim, absolutamente! A ciência comportamental comprova que o reforço positivo cria motivação interna no cão. Raças fortes (como Rottweiler ou Pastor Alemão) ou teimosas (como Bulldogs ou Dachshunds) respondem muito melhor a recompensas de alto valor do que à força física, que pode gerar agressividade defensiva.'
     },
     {
-        question: 'O que é o Adestramento Tradicional e por que ele é menos recomendado hoje?',
-        answer: 'O adestramento tradicional baseia-se na teoria da dominância do século XX, onde o tutor corrige erros fisicamente com trancos na guia ou contenção física para se impor como "líder de matilha". Embora possa bloquear comportamentos rapidamente, costuma gerar medo, ansiedade e pode comprometer a confiança do cão no tutor.'
-    },
-    {
         question: 'Qual a idade ideal para começar a adestrar um cão?',
         answer: 'A partir dos 50 dias de vida! Filhotes já podem aprender nome, desfralde no tapete higiênico e comandos básicos de "Senta" com reforço positivo. Cães adultos e idosos também aprendem perfeitamente em qualquer etapa da vida!'
-    },
-    {
-        question: 'Como escolher o melhor método de adestramento para o meu cão?',
-        answer: 'Avalie o temperamento, porte e sensibilidade emocional do animal. Cães sensíveis ou com medo respondem melhor ao Adestramento Positivo ou Comportamental (Clicker). Cães hiperativos se beneficiam do Treinamento Esportivo (Agility/Faro), e cães em casas com mais animais aprendem rápido por Espelhamento Social.'
     },
     {
         question: 'Quando devo procurar um adestrador ou comportamentista profissional?',

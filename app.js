@@ -1,6 +1,6 @@
-// App.js - Lógica Interativa do Website CãoSábio (Versão Corrigida & Expandida)
+// App.js - Lógica Interativa do Website CãoSábio (Versão com Comandos por Níveis)
 
-// ESTADO GLOBAL DOS FILTROS E QUIZ (Definidos no topo para garantir acesso em todas as funções)
+// ESTADO GLOBAL DOS FILTROS E QUIZ (Definidos no topo para garantir acesso global)
 const filterState = {
   search: '',
   size: 'todos',
@@ -13,6 +13,8 @@ const quizState = {
   answers: {}
 };
 
+let activeCommandLevel = 'todos';
+
 document.addEventListener('DOMContentLoaded', () => {
   // Inicializar todos os componentes ao carregar o DOM
   initNavbar();
@@ -21,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupFilterEvents();
   renderTemperaments();
   renderLifeStages();
-  renderCommands();
+  renderCommands('todos');
   initQuiz();
   renderFAQ();
   setupModalEvents();
@@ -69,7 +71,7 @@ function initNavbar() {
 }
 
 /* ==========================================
-   2. NOVA SEÇÃO: TIPOS & METODOLOGIAS DE ADESTRAMENTO
+   2. TIPOS & METODOLOGIAS DE ADESTRAMENTO
    ========================================== */
 function renderTrainingTypes() {
   const methodsGrid = document.getElementById('methodsGrid');
@@ -347,19 +349,47 @@ window.switchLifeStage = function (stageId) {
 };
 
 /* ==========================================
-   7. COMANDOS BÁSICOS
+   7. COMANDOS POR NÍVEIS (BÁSICO, INTERMEDIÁRIO E AVANÇADO)
    ========================================== */
-function renderCommands() {
+function renderCommands(levelFilter = 'todos') {
+  activeCommandLevel = levelFilter;
   const commandsGrid = document.getElementById('commandsGrid');
-  if (!commandsGrid || typeof BASIC_COMMANDS === 'undefined') return;
+  if (!commandsGrid || typeof COMMANDS_BY_LEVEL === 'undefined') return;
 
-  commandsGrid.innerHTML = BASIC_COMMANDS.map(cmd => `
-    <div class="command-card">
+  const filteredCommands = COMMANDS_BY_LEVEL.filter(cmd => {
+    return levelFilter === 'todos' || cmd.level === levelFilter;
+  });
+
+  commandsGrid.innerHTML = filteredCommands.map(cmd => `
+    <div class="command-card-rich">
+      <div class="command-header-row">
+        <span class="command-icon-large">${cmd.icon}</span>
+        <span class="badge-level ${cmd.levelBadgeClass}">${cmd.levelLabel}</span>
+      </div>
       <h4>${cmd.name}</h4>
-      <p>${cmd.steps}</p>
+      <p class="command-intro">${cmd.description}</p>
+      
+      <div class="command-steps-box">
+        <strong>📋 Passo a Passo de Treino:</strong>
+        <p>${cmd.steps}</p>
+      </div>
+
+      <div class="command-tip-box">
+        💡 <strong>Recompensa & Dica de Ouro:</strong> ${cmd.rewardTip}
+      </div>
     </div>
   `).join('');
 }
+
+window.filterCommands = function (level) {
+  const btns = document.querySelectorAll('.command-level-btn');
+  btns.forEach(btn => btn.classList.remove('active'));
+
+  const activeBtn = Array.from(btns).find(btn => btn.getAttribute('onclick').includes(`'${level}'`));
+  if (activeBtn) activeBtn.classList.add('active');
+
+  renderCommands(level);
+};
 
 /* ==========================================
    8. QUIZ INTERATIVO
@@ -412,8 +442,6 @@ function renderQuizResult() {
   const quizBody = document.getElementById('quizBody');
   if (!quizBody) return;
 
-  const ageAns = quizState.answers[1];
-  const energyAns = quizState.answers[2];
   const methodPreference = quizState.answers[3];
 
   let methodTitle = 'Adestramento Positivo (Reforço Positivo)';
