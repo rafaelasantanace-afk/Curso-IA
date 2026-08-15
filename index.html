@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CãoSábio | Adestramento Canino Positivo & Guia de Raças</title>
+  <meta name="description" content="Guia completo e acolhedor sobre adestramento positivo de cães. Descubra raças, temperamentos, fases de vida, comandos e um quiz interativo!">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header class="navbar-header" id="header">
+    <div class="container nav-container">
+      <a href="#inicio" class="logo">
+        <span class="logo-icon">🐾</span>
+        <span class="logo-text">Cão<span class="highlight">Sábio</span></span>
+      </a>
+
+      <nav class="nav-menu" id="navMenu">
+        <ul class="nav-list">
+          <li><a href="#inicio" class="nav-link active">Início</a></li>
+          <li><a href="#racas" class="nav-link">Raças</a></li>
+          <li><a href="#temperamentos" class="nav-link">Temperamentos</a></li>
+          <li><a href="#fases" class="nav-link">Fases da Vida</a></li>
+          <li><a href="#treinamentos" class="nav-link">Treinamentos</a></li>
+          <li><a href="#quiz" class="nav-link">Quiz</a></li>
+          <li><a href="#faq" class="nav-link">FAQ</a></li>
+          <li><a href="#contato" class="nav-link btn-nav-cta">Contato</a></li>
+        </ul>
+      </nav>
+
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Abrir Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Banner -->
+    <section class="hero-section" id="inicio">
+      <div class="container hero-container">
+        <div class="hero-content">
+          <span class="hero-badge">🐶 Adestramento 100% Positivo & Respeitoso</span>
+          <h1 class="hero-title">Educando seu cão com <span class="gradient-text">amor, sabedoria</span> e reforço positivo</h1>
+          <p class="hero-subtitle">
+            Entenda o temperamento único da raça do seu cão, adapte o adestramento para cada fase da vida e fortaleça uma amizade para sempre sem punições ou estresse.
+          </p>
+          <div class="hero-actions">
+            <a href="#racas" class="btn btn-primary">Explorar Catálogo de Raças</a>
+            <a href="#quiz" class="btn btn-secondary">Fazer Quiz "Cão Ideal"</a>
+          </div>
+          
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-number">12+</span>
+              <span class="stat-label">Raças Populares Guia</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-number">4</span>
+              <span class="stat-label">Fases da Vida Detalhadas</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <span class="stat-number">100%</span>
+              <span class="stat-label">Método Positivo</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-image-wrapper">
+          <div class="hero-image-card">
+            <img src="https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&fit=crop&w=1000&q=80" alt="Cão feliz em adestramento com tutor" class="hero-img">
+            <div class="floating-badge badge-top">
+              <span class="badge-icon">🦴</span>
+              <div class="badge-text">
+                <strong>Clicker Training</strong>
+                <small>Resultados Rápidos</small>
+              </div>
+            </div>
+            <div class="floating-badge badge-bottom">
+              <span class="badge-icon">❤️</span>
+              <div class="badge-text">
+                <strong>Vínculo Forte</strong>
+                <small>Sem Punição</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catálogo de Raças Interativo -->
+    <section class="section section-racas" id="racas">
+      <div class="container">
+        <div class="section-header center">
+          <span class="section-tag">Catálogo Inteligente</span>
+          <h2 class="section-title">Guia de Raças Populares</h2>
+          <p class="section-description">
+            Filtre por porte, nível de energia e facilidade de adestramento para encontrar informações valiosas sobre o seu melhor amigo.
+          </p>
+        </div>
+
+        <!-- Filter Bar -->
+        <div class="filter-card">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="breedSearch" placeholder="Buscar por nome da raça (ex: Labrador, Border Collie)...">
+          </div>
+
+          <div class="filter-group-container">
+            <div class="filter-group">
+              <label class="filter-label">Porte:</label>
+              <div class="filter-buttons" id="sizeFilters">
+                <button class="filter-btn active" data-filter-type="size" data-value="todos">Todos</button>
+                <button class="filter-btn" data-filter-type="size" data-value="pequeno">Pequeno</button>
+                <button class="filter-btn" data-filter-type="size" data-value="medio">Médio</button>
+                <button class="filter-btn" data-filter-type="size" data-value="grande">Grande</button>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label">Energia:</label>
+              <div class="filter-buttons" id="energyFilters">
+                <button class="filter-btn active" data-filter-type="energy" data-value="todos">Todas</button>
+                <button class="filter-btn" data-filter-type="energy" data-value="baixo">Baixa</button>
+                <button class="filter-btn" data-filter-type="energy" data-value="medio">Média</button>
+                <button class="filter-btn" data-filter-type="energy" data-value="alto">Alta</button>
+                <button class="filter-btn" data-filter-type="energy" data-value="muito-alto">Muito Alta</button>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <label class="filter-label">Treinabilidade:</label>
+              <div class="filter-buttons" id="easeFilters">
+                <button class="filter-btn active" data-filter-type="ease" data-value="todos">Todas</button>
+                <button class="filter-btn" data-filter-type="ease" data-value="facil">Fácil</button>
+                <button class="filter-btn" data-filter-type="ease" data-value="medio">Média</button>
+                <button class="filter-btn" data-filter-type="ease" data-value="dificil">Paciência</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-results-counter">
+            Exibindo <span id="breedCount">0</span> raças encontradas
+          </div>
+        </div>
+
+        <!-- Breed Cards Grid -->
+        <div class="breeds-grid" id="breedsGrid">
+          <!-- Dynamically populated via app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Temperamentos por Raça -->
+    <section class="section section-temperamentos" id="temperamentos">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Psicologia Canina</span>
+          <h2 class="section-title">Temperamentos & Métodos Ideais</h2>
+          <p class="section-description">
+            Cada cão possui uma genética e personalidade única. Entender a tendência comportamental do seu cão é o segredo para escolher a metodologia de adestramento certa.
+          </p>
+        </div>
+
+        <div class="temperaments-grid" id="temperamentsGrid">
+          <!-- Dynamically populated via app.js -->
+        </div>
+
+        <div class="alerts-banner">
+          <div class="alerts-icon">⚠️</div>
+          <div class="alerts-content">
+            <h3>Alertas sobre Tendências Comportamentais Importantes</h3>
+            <div class="alerts-grid">
+              <div class="alert-box">
+                <h4>Ansiedade de Separação</h4>
+                <p>Raças muito apegadas e de companhia (Bulldog, Pug, Shih Tzu) tendem a sofrer se deixadas sozinhas sem treino prévio de independência.</p>
+              </div>
+              <div class="alert-box">
+                <h4>Territorialismo & Guarda</h4>
+                <p>Raças protetoras (Pastor Alemão, Rottweiler) precisam de socialização neutra constante para não enxergarem qualquer visita como ameaça.</p>
+              </div>
+              <div class="alert-box">
+                <h4>Instinto de Caça (Prey Drive)</h4>
+                <p>Raças como Beagle e Dachshund seguem cheiros de forma obsessiva. Treinos de chamada de emergência com petiscos de altíssimo valor são essenciais.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comportamento por Fase da Vida -->
+    <section class="section section-fases" id="fases">
+      <div class="container">
+        <div class="section-header center">
+          <span class="section-tag">Desenvolvimento Canino</span>
+          <h2 class="section-title">Comportamento por Fase da Vida</h2>
+          <p class="section-description">
+            As necessidades de treino mudam dramaticamente conforme o cão amadurece. Veja o que esperar e como agir em cada etapa.
+          </p>
+        </div>
+
+        <!-- Life Stages Navigation Tabs -->
+        <div class="stages-tabs" id="stagesTabs">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Life Stage Detail Content -->
+        <div class="stage-content-card" id="stageContentCard">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Treinamentos Específicos & Técnicas -->
+    <section class="section section-treinamentos" id="treinamentos">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Metodologia Prática</span>
+          <h2 class="section-title">Técnicas & Comandos de Adestramento</h2>
+          <p class="section-description">
+            Confira as bases do reforço positivo, ferramentas recomendadas e o passo a passo dos comandos fundamentais.
+          </p>
+        </div>
+
+        <!-- Techniques Row -->
+        <div class="techniques-grid" id="techniquesGrid">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Commands Box -->
+        <div class="commands-wrapper">
+          <h3 class="commands-title">Comandos Básicos Passo a Passo</h3>
+          <div class="commands-grid" id="commandsGrid">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiz Interativo -->
+    <section class="section section-quiz" id="quiz">
+      <div class="container">
+        <div class="quiz-card">
+          <div class="quiz-header">
+            <span class="section-tag alt">Quiz Interativo</span>
+            <h2 class="quiz-title">Qual o treinamento ideal para o meu cão?</h2>
+            <p class="quiz-subtitle">Responda 4 perguntas rápidas sobre a rotina e o perfil do seu amigo para receber um diagnóstico e guia personalizado!</p>
+          </div>
+
+          <div class="quiz-body" id="quizBody">
+            <!-- Dynamically populated via app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ (Perguntas Frequentes) -->
+    <section class="section section-faq" id="faq">
+      <div class="container small-container">
+        <div class="section-header center">
+          <span class="section-tag">Dúvidas Comuns</span>
+          <h2 class="section-title">Perguntas Frequentes</h2>
+          <p class="section-description">
+            Respostas diretas para as principais dúvidas de tutores sobre adestramento e comportamento canino.
+          </p>
+        </div>
+
+        <div class="faq-accordion" id="faqAccordion">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Rodapé e Contato -->
+    <section class="section section-contato" id="contato">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info">
+            <span class="section-tag">Fale Conosco</span>
+            <h2>Ficou com alguma dúvida sobre o seu cão?</h2>
+            <p>
+              Envie uma mensagem para a nossa equipe de especialistas ou compartilhe a história do seu pet. Estamos prontos para ajudar na jornada do adestramento positivo!
+            </p>
+
+            <div class="contact-details">
+              <div class="contact-item">
+                <span class="contact-icon">📧</span>
+                <div>
+                  <strong>Email:</strong>
+                  <span>contato@caosabio.com.br</span>
+                </div>
+              </div>
+              <div class="contact-item">
+                <span class="contact-icon">📱</span>
+                <div>
+                  <strong>WhatsApp Educativo:</strong>
+                  <span>(11) 99876-5432</span>
+                </div>
+              </div>
+              <div class="contact-item">
+                <span class="contact-icon">📍</span>
+                <div>
+                  <strong>Localização:</strong>
+                  <span>São Paulo, SP - Atendimento Online em todo o Brasil</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="educational-disclaimer">
+              <span class="disclaimer-icon">💡</span>
+              <p>
+                <strong>Aviso Importante:</strong> O conteúdo deste site é estritamente educativo. Para casos graves de agressividade, fobia social severa ou ataques descontrolados, consulte sempre um médico veterinário comportamentista e um adestrador profissional certificado presencialmente.
+              </p>
+            </div>
+          </div>
+
+          <div class="contact-form-card">
+            <h3>Envie uma Mensagem</h3>
+            <form id="contactForm" onsubmit="event.preventDefault(); showFormSuccess();">
+              <div class="form-group">
+                <label for="name">Seu Nome</label>
+                <input type="text" id="name" required placeholder="Ex: Maria Silva">
+              </div>
+              <div class="form-group">
+                <label for="email">Seu E-mail</label>
+                <input type="email" id="email" required placeholder="Ex: maria@email.com">
+              </div>
+              <div class="form-group">
+                <label for="dogBreed">Raça / Porte do seu Cão</label>
+                <input type="text" id="dogBreed" placeholder="Ex: Filhote de Golden Retriever ou Vira-lata">
+              </div>
+              <div class="form-group">
+                <label for="message">Mensagem / Maior Dúvida</label>
+                <textarea id="message" rows="4" required placeholder="Descreva o comportamento do seu cão..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary full-width">Enviar Mensagem</button>
+            </form>
+            <div id="formSuccessMessage" class="form-success hidden">
+              ✅ Mensagem enviada com sucesso! Em breve entraremos em contato com você.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <a href="#inicio" class="logo">
+          <span class="logo-icon">🐾</span>
+          <span class="logo-text">Cão<span class="highlight">Sábio</span></span>
+        </a>
+        <p>Promovendo a harmonia entre cães e tutores através da ciência do adestramento positivo, carinho e respeito mútuo.</p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#racas">Catálogo de Raças</a></li>
+          <li><a href="#temperamentos">Temperamentos</a></li>
+          <li><a href="#fases">Fases da Vida</a></li>
+          <li><a href="#treinamentos">Técnicas de Treino</a></li>
+          <li><a href="#quiz">Quiz Cão Ideal</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-social">
+        <h4>Redes Sociais</h4>
+        <div class="social-icons">
+          <a href="#" aria-label="Instagram" class="social-btn">📷 Instagram</a>
+          <a href="#" aria-label="YouTube" class="social-btn">▶️ YouTube</a>
+          <a href="#" aria-label="Facebook" class="social-btn">📘 Facebook</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 CãoSábio - Adestramento Canino Positivo. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal de Detalhes da Raça -->
+  <div class="modal-backdrop" id="breedModal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="modal-close" id="modalCloseBtn" aria-label="Fechar Modal">&times;</button>
+      <div class="modal-body" id="modalBody">
+        <!-- Dynamically injected via app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
