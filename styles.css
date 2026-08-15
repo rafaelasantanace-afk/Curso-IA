@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CÃO SÁBIO - DESIGN SYSTEM & STYLESHEET (VERSÃO COM COMANDOS POR NÍVEL)
+   CÃO SÁBIO - DESIGN SYSTEM & STYLESHEET (VERSÃO COM TEMPERAMENTOS & CRÉDITOS)
    ========================================================================== */
 
 :root {
@@ -693,7 +693,7 @@ h6 {
   display: flex;
   gap: 0.4rem;
   flex-wrap: wrap;
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.6rem;
 }
 
 .breed-tag {
@@ -716,6 +716,16 @@ h6 {
 .tag-danger {
   background-color: #FEE2E2;
   color: #991B1B;
+}
+
+.breed-temperament-row {
+  font-size: 0.83rem;
+  color: var(--secondary-dark);
+  background-color: var(--secondary-light);
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.75rem;
+  line-height: 1.4;
 }
 
 .breed-description {
@@ -978,7 +988,7 @@ h6 {
 }
 
 /* ==========================================
-   SEÇÃO: COMANDOS POR NÍVEL (BÁSICO, INTERMEDIÁRIO E AVANÇADO)
+   SEÇÃO: COMANDOS POR NÍVEL (30 COMANDOS)
    ========================================== */
 .section-treinamentos {
   background-color: var(--bg-sand);
@@ -1420,7 +1430,7 @@ h6 {
 
 .footer-container {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-columns: 2fr 1fr 1.5fr;
   gap: 3rem;
   margin-bottom: 3rem;
 }
@@ -1437,7 +1447,7 @@ h6 {
 }
 
 .footer-links h4,
-.footer-social h4 {
+.footer-credits-box h4 {
   color: #FFF;
   font-size: 1.1rem;
   margin-bottom: 1.25rem;
@@ -1460,20 +1470,31 @@ h6 {
   color: var(--primary);
 }
 
-.social-icons {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
+/* Créditos do Curso no Rodapé */
+.course-credits-card {
+  background-color: rgba(255, 255, 255, 0.07);
+  border-left: 4px solid var(--primary);
+  padding: 1.25rem;
+  border-radius: var(--radius-md);
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.6;
 }
 
-.social-btn {
-  font-size: 0.9rem;
+.course-credits-card .credits-title {
+  color: #FFF;
+  margin-bottom: 0.25rem;
+}
+
+.course-credits-card .credits-course {
+  color: var(--primary-light);
+  margin-bottom: 0.5rem;
+}
+
+.course-credits-card .credits-instructor,
+.course-credits-card .credits-date {
+  font-size: 0.83rem;
   color: rgba(255, 255, 255, 0.7);
-  transition: var(--transition);
-}
-
-.social-btn:hover {
-  color: var(--primary);
 }
 
 .footer-bottom {
@@ -1601,6 +1622,22 @@ h6 {
   margin: 1.5rem 0 0.75rem;
   border-bottom: 2px solid var(--secondary-light);
   padding-bottom: 0.35rem;
+}
+
+.modal-temperament-tags {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.temperament-pill {
+  background-color: var(--secondary-light);
+  color: var(--secondary-dark);
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 700;
 }
 
 .modal-alerts-list {

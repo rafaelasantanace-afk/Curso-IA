@@ -1,6 +1,6 @@
-// App.js - Lógica Interativa do Website CãoSábio (Versão com Comandos por Níveis)
+// App.js - Lógica Interativa do Website CãoSábio (Versão com Temperamentos & Créditos)
 
-// ESTADO GLOBAL DOS FILTROS E QUIZ (Definidos no topo para garantir acesso global)
+// ESTADO GLOBAL DOS FILTROS E QUIZ
 const filterState = {
   search: '',
   size: 'todos',
@@ -16,7 +16,6 @@ const quizState = {
 let activeCommandLevel = 'todos';
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Inicializar todos os componentes ao carregar o DOM
   initNavbar();
   renderTrainingTypes();
   renderBreedsGrid();
@@ -49,7 +48,6 @@ function initNavbar() {
     });
   }
 
-  // Highlight do menu no scroll
   window.addEventListener('scroll', () => {
     const sections = document.querySelectorAll('section');
     const scrollPos = window.scrollY + 100;
@@ -108,7 +106,7 @@ function renderTrainingTypes() {
 }
 
 /* ==========================================
-   3. CATÁLOGO DE RAÇAS & FILTROS
+   3. CATÁLOGO DE RAÇAS, FILTROS & TEMPERAMENTOS
    ========================================== */
 function renderBreedsGrid() {
   const breedsGrid = document.getElementById('breedsGrid');
@@ -116,18 +114,16 @@ function renderBreedsGrid() {
   if (!breedsGrid || typeof BREEDS_DATA === 'undefined') return;
 
   const filteredBreeds = BREEDS_DATA.filter(breed => {
-    // Search Filter
-    const matchesSearch = breed.name.toLowerCase().includes(filterState.search.toLowerCase()) ||
-      breed.description.toLowerCase().includes(filterState.search.toLowerCase()) ||
-      (breed.recommendedMethod && breed.recommendedMethod.toLowerCase().includes(filterState.search.toLowerCase()));
+    const searchLower = filterState.search.toLowerCase();
+    const tempString = breed.temperament ? breed.temperament.join(' ').toLowerCase() : '';
 
-    // Size Filter
+    const matchesSearch = breed.name.toLowerCase().includes(searchLower) ||
+      breed.description.toLowerCase().includes(searchLower) ||
+      tempString.includes(searchLower) ||
+      (breed.recommendedMethod && breed.recommendedMethod.toLowerCase().includes(searchLower));
+
     const matchesSize = filterState.size === 'todos' || breed.size === filterState.size;
-
-    // Energy Filter
     const matchesEnergy = filterState.energy === 'todos' || breed.energy === filterState.energy;
-
-    // Ease Filter
     const matchesEase = filterState.ease === 'todos' || breed.ease === filterState.ease;
 
     return matchesSearch && matchesSize && matchesEnergy && matchesEase;
@@ -160,12 +156,17 @@ function renderBreedsGrid() {
           <span class="breed-tag tag-energy">⚡ ${breed.energyLabel}</span>
           <span class="breed-tag tag-ease">🎯 ${breed.easeLabel}</span>
         </div>
+
+        <div class="breed-temperament-row">
+          <strong>🎭 Temperamento:</strong> ${breed.temperament ? breed.temperament.join(' • ') : 'Dócil e Leal'}
+        </div>
+
         <div class="breed-method-pill">
           💡 Método Ideal: ${breed.recommendedMethod || 'Positivo'}
         </div>
         <p class="breed-description">${breed.description}</p>
         <button class="breed-btn" onclick="openBreedModal('${breed.id}')">
-          Guia Completo & Dicas <span>→</span>
+          Guia Completo & Temperamentos <span>→</span>
         </button>
       </div>
     </article>
@@ -239,6 +240,11 @@ window.openBreedModal = function (breedId) {
         <span class="modal-meta-pill">⚡ ${breed.energyLabel}</span>
         <span class="modal-meta-pill">🎯 ${breed.easeLabel}</span>
         <span class="modal-meta-pill">🎓 Método: ${breed.recommendedMethod || 'Positivo'}</span>
+      </div>
+
+      <h4 class="modal-section-title">🎭 Temperamento & Traços de Personalidade</h4>
+      <div class="modal-temperament-tags">
+        ${breed.temperament ? breed.temperament.map(t => `<span class="temperament-pill">✨ ${t}</span>`).join('') : '<span class="temperament-pill">✨ Dócil</span>'}
       </div>
 
       <p style="font-size: 1.05rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 1.5rem;">
@@ -349,7 +355,7 @@ window.switchLifeStage = function (stageId) {
 };
 
 /* ==========================================
-   7. COMANDOS POR NÍVEIS (BÁSICO, INTERMEDIÁRIO E AVANÇADO)
+   7. COMANDOS POR NÍVEIS (30 COMANDOS)
    ========================================== */
 function renderCommands(levelFilter = 'todos') {
   activeCommandLevel = levelFilter;
